@@ -1,1 +1,30 @@
-test
+media: assets
+
+content:
+  - name: site
+    label: Site Content
+    files:
+      - name: homepage
+        label: Homepage
+        file: index.html
+        fields:
+          - { name: hero_kicker, label: Hero Kicker, widget: string }
+          - { name: hero_title, label: Hero Title, widget: string }
+          - { name: hero_text, label: Hero Text, widget: text }
+          - { name: about_title, label: About Title, widget: string }
+          - { name: about_text, label: About Text, widget: text }
+          - { name: contact_email, label: Contact Email, widget: string }
+          - { name: github_url, label: GitHub URL, widget: string }
+          - { name: linkedin_url, label: LinkedIn URL, widget: string }
+          - { name: project_ad_title, label: Project AD Title, widget: string }
+          - { name: project_ad_desc, label: Project AD Description, widget: text }
+          - { name: project_fileserver_title, label: Dateiserver Title, widget: string }
+          - { name: project_fileserver_desc, label: Dateiserver Description, widget: text }
+          - { name: project_ps_title, label: PowerShell Title, widget: string }
+          - { name: project_ps_desc, label: PowerShell Description, widget: text }
+          - { name: project_ubuntu_title, label: Ubuntu Title, widget: string }
+          - { name: project_ubuntu_desc, label: Ubuntu Description, widget: text }
+          - { name: project_monitoring_title, label: Monitoring Title, widget: string }
+          - { name: project_monitoring_desc, label: Monitoring Description, widget: text }
+          - { name: project_portfolio_title, label: Portfolio Title, widget: string }
+          - { name: project_portfolio_desc, label: Portfolio Description, widget: text }
