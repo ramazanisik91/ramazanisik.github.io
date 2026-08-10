@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramazan Isik | IT Systeme &amp; Cloud</title>
+<style>
+:root{
+  --bg:#0f172a; --bg2:#111827; --accent:#38bdf8; --text:#e5e7eb; --muted:#94a3b8; --card:#1e293b;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+nav{position:sticky;top:0;background:var(--bg2);display:flex;justify-content:center;gap:2rem;padding:1rem;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.4);flex-wrap:wrap;}
+nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:.95rem;}
+nav a:hover{color:var(--accent);}
+section{max-width:960px;margin:0 auto;padding:4rem 1.5rem;}
+.hero{text-align:center;padding:6rem 1.5rem;}
+.hero h1{font-size:2.6rem;margin-bottom:.5rem;}
+.hero h1 span{color:var(--accent);}
+.hero p{color:var(--muted);font-size:1.2rem;margin-bottom:1.5rem;}
+.btn{display:inline-block;background:var(--accent);color:#0f172a;padding:.8rem 1.6rem;border-radius:8px;text-decoration:none;font-weight:700;}
+h2{font-size:1.8rem;margin-bottom:1.5rem;border-left:4px solid var(--accent);padding-left:.8rem;}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;}
+.skill-chip{background:var(--card);padding:.9rem;border-radius:8px;text-align:center;font-size:.9rem;border:1px solid #334155;}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+.project-card{background:var(--card);border-radius:10px;padding:1.5rem;border:1px solid #334155;transition:.2s;}
+.project-card:hover{transform:translateY(-4px);border-color:var(--accent);}
+.project-card h3{color:var(--accent);margin-bottom:.5rem;}
+.project-card p{color:var(--muted);font-size:.92rem;margin-bottom:.8rem;}
+.tag{display:inline-block;background:#0f172a;color:var(--accent);font-size:.75rem;padding:.2rem .6rem;border-radius:6px;margin:.15rem;}
+footer{text-align:center;padding:2rem;color:var(--muted);border-top:1px solid #334155;}
+footer a{color:var(--accent);text-decoration:none;margin:0 .5rem;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero">Start</a>
+  <a href="#about">Ueber mich</a>
+  <a href="#skills">Faehigkeiten</a>
+  <a href="#projects">Projekte</a>
+  <a href="#contact">Kontakt</a>
+</nav>
+
+<section id="hero" class="hero">
+  <h1>Hallo, ich bin <span>Ramazan Isik</span></h1>
+  <p>IT-Systemadministrator &amp; Azure Cloud Enthusiast | Angehender Fachinformatiker</p>
+  <a class="btn" href="#projects">Meine Projekte ansehen</a>
+</section>
+
+<section id="about">
+  <h2>Ueber mich</h2>
+  <p style="color:var(--muted)">
+  Ich verfuege ueber mehr als 8 Jahre Erfahrung im IT-Support und in der Systemadministration.
+  Derzeit bereite ich mich in Augsburg auf die Fachinformatiker-Zertifizierung vor und arbeite
+  parallel praktisch in meinem eigenen Homelab mit Windows Server, Active Directory, Linux und
+  Azure-Technologien. Mein Ziel ist es, theoretisches Wissen in reale Infrastrukturprojekte
+  umzusetzen und meine Karriere im Bereich IT-Betrieb und Cloud voranzutreiben.
+  </p>
+</section>
+
+<section id="skills">
+  <h2>Faehigkeiten</h2>
+  <div class="skills">
+    <div class="skill-chip">Windows Server / AD DS</div>
+    <div class="skill-chip">Azure (AZ-104)</div>
+    <div class="skill-chip">Linux (Ubuntu Server)</div>
+    <div class="skill-chip">PowerShell Scripting</div>
+    <div class="skill-chip">DNS / DHCP</div>
+    <div class="skill-chip">Proxmox / Virtualisierung</div>
+    <div class="skill-chip">Docker</div>
+    <div class="skill-chip">Netzwerkverwaltung</div>
+    <div class="skill-chip">IT Support / Ticketing</div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Homelab-Projekte</h2>
+  <div class="projects">
+    <div class="project-card">
+      <h3>Active Directory</h3>
+      <p>Windows Server basierter Domain Controller mit DNS-Integration, Benutzer-/Gruppenstruktur und Group Policy.</p>
+      <span class="tag">Windows Server</span><span class="tag">AD DS</span><span class="tag">DNS</span>
+    </div>
+    <div class="project-card">
+      <h3>Dateiserver &amp; NTFS-Rechte</h3>
+      <p>Freigegebener Dateiserver mit NTFS-Berechtigungen, der ein abteilungsbasiertes Zugriffsszenario simuliert.</p>
+      <span class="tag">File Server</span><span class="tag">NTFS</span>
+    </div>
+    <div class="project-card">
+      <h3>PowerShell-Automatisierung</h3>
+      <p>Skript zur Massenerstellung von AD-Benutzern aus einer CSV-Datei.</p>
+      <span class="tag">PowerShell</span><span class="tag">Automation</span>
+    </div>
+    <div class="project-card">
+      <h3>Ubuntu Server &amp; Docker</h3>
+      <p>Containerverwaltung und Servicebereitstellung auf einem virtualisierten Ubuntu Server.</p>
+      <span class="tag">Linux</span><span class="tag">Docker</span>
+    </div>
+    <div class="project-card">
+      <h3>Monitoring &amp; Uptime Kuma</h3>
+      <p>Monitoring-Dashboard mit Benachrichtigungsintegration fuer Homelab-Dienste.</p>
+      <span class="tag">Monitoring</span><span class="tag">Uptime Kuma</span>
+    </div>
+    <div class="project-card">
+      <h3>Diese Website</h3>
+      <p>Kostenlos auf GitHub Pages gehostete, selbst programmierte statische Portfolio-Website.</p>
+      <span class="tag">HTML/CSS</span><span class="tag">GitHub Pages</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Kontakt</h2>
+  <p style="color:var(--muted)">Augsburg, Bayern, Deutschland</p>
+  <p style="margin-top:1rem;">
+    <a class="btn" href="mailto:ornek@eposta.com">E-Mail senden</a>
+  </p>
+</section>
+
+<footer>
+  <p>&copy; 2026 Ramazan Isik</p>
+  <p><a href="#">GitHub</a> | <a href="#">LinkedIn</a></p>
+</footer>
+
+</body>
+</html>
