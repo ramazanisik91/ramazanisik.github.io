@@ -3,125 +3,424 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ramazan Isik | IT Systeme &amp; Cloud</title>
+<title>Ramazan Isik | IT Systeme & Cloud</title>
 <style>
 :root{
-  --bg:#0f172a; --bg2:#111827; --accent:#38bdf8; --text:#e5e7eb; --muted:#94a3b8; --card:#1e293b;
+  --bg:#0b1220;
+  --bg-soft:#111827;
+  --card:#172033;
+  --card-2:#1c2740;
+  --text:#ecf2ff;
+  --muted:#9fb0d1;
+  --accent:#4fd1c5;
+  --accent-2:#60a5fa;
+  --border:#2b3752;
+  --success:#22c55e;
+  --warning:#f59e0b;
+  --danger:#ef4444;
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
-nav{position:sticky;top:0;background:var(--bg2);display:flex;justify-content:center;gap:2rem;padding:1rem;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.4);flex-wrap:wrap;}
-nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:.95rem;}
-nav a:hover{color:var(--accent);}
-section{max-width:960px;margin:0 auto;padding:4rem 1.5rem;}
-.hero{text-align:center;padding:6rem 1.5rem;}
-.hero h1{font-size:2.6rem;margin-bottom:.5rem;}
-.hero h1 span{color:var(--accent);}
-.hero p{color:var(--muted);font-size:1.2rem;margin-bottom:1.5rem;}
-.btn{display:inline-block;background:var(--accent);color:#0f172a;padding:.8rem 1.6rem;border-radius:8px;text-decoration:none;font-weight:700;}
-h2{font-size:1.8rem;margin-bottom:1.5rem;border-left:4px solid var(--accent);padding-left:.8rem;}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;}
-.skill-chip{background:var(--card);padding:.9rem;border-radius:8px;text-align:center;font-size:.9rem;border:1px solid #334155;}
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
-.project-card{background:var(--card);border-radius:10px;padding:1.5rem;border:1px solid #334155;transition:.2s;}
-.project-card:hover{transform:translateY(-4px);border-color:var(--accent);}
-.project-card h3{color:var(--accent);margin-bottom:.5rem;}
-.project-card p{color:var(--muted);font-size:.92rem;margin-bottom:.8rem;}
-.tag{display:inline-block;background:#0f172a;color:var(--accent);font-size:.75rem;padding:.2rem .6rem;border-radius:6px;margin:.15rem;}
-footer{text-align:center;padding:2rem;color:var(--muted);border-top:1px solid #334155;}
-footer a{color:var(--accent);text-decoration:none;margin:0 .5rem;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Segoe UI,Arial,sans-serif;
+  background:linear-gradient(180deg,#0b1220 0%,#0f172a 100%);
+  color:var(--text);
+  line-height:1.6;
+}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(10px);
+  background:rgba(11,18,32,.78);
+  border-bottom:1px solid rgba(43,55,82,.8);
+}
+.navbar{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px}
+.brand{font-weight:800;letter-spacing:.04em;color:var(--text);text-decoration:none}
+.brand span{color:var(--accent)}
+.nav-links{display:flex;gap:18px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:600;padding:8px 10px;border-radius:10px}
+.nav-links a.active,.nav-links a:hover{color:var(--text);background:rgba(79,209,197,.08)}
+.menu-btn{display:none;background:transparent;border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:10px;cursor:pointer}
+.hero{padding:88px 0 48px}
+.hero-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:28px;align-items:center}
+.kicker{display:inline-block;padding:8px 12px;border:1px solid rgba(79,209,197,.25);background:rgba(79,209,197,.08);color:var(--accent);border-radius:999px;font-size:.85rem;font-weight:700;margin-bottom:18px}
+.hero h1{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.05;margin-bottom:14px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:62ch;margin-bottom:22px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:12px;text-decoration:none;font-weight:700;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--accent);color:#06261f}
+.btn-secondary{background:transparent;color:var(--text);border-color:var(--border)}
+.hero-card,.panel,.project-card,.timeline-item,.stat-card,.skill-chip{background:linear-gradient(180deg,var(--card) 0%,var(--card-2) 100%);border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.hero-card{border-radius:22px;padding:24px}
+.profile-mini{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#06261f;font-weight:900}
+.muted{color:var(--muted)}
+.info-list{list-style:none;display:grid;gap:10px}
+.info-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(43,55,82,.8)}
+.info-list li:last-child{border-bottom:none}
+section{padding:34px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+.section-head h2{font-size:1.7rem}
+.section-head p{color:var(--muted);max-width:60ch}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat-card{border-radius:18px;padding:18px}
+.stat-value{font-size:2rem;font-weight:800;color:var(--accent)}
+.stat-label{color:var(--muted);font-size:.95rem}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.skill-chip{border-radius:16px;padding:16px}
+.skill-chip strong{display:block;margin-bottom:6px}
+.projects-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filter-btn{padding:10px 14px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-weight:700}
+.filter-btn.active,.filter-btn:hover{background:rgba(79,209,197,.12);color:var(--text);border-color:rgba(79,209,197,.35)}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.project-card{border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.project-card::after{content:'';position:absolute;inset:auto -20% -40% auto;width:180px;height:180px;background:radial-gradient(circle, rgba(96,165,250,.16), transparent 65%);pointer-events:none}
+.project-card h3{margin-bottom:8px;color:var(--text)}
+.project-card p{color:var(--muted);margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tag{font-size:.78rem;padding:6px 10px;border-radius:999px;background:rgba(79,209,197,.09);border:1px solid rgba(79,209,197,.2);color:var(--accent)}
+.project-actions{display:flex;gap:10px;flex-wrap:wrap}
+.small-btn{padding:10px 12px;border-radius:10px;border:1px solid var(--border);text-decoration:none;color:var(--text);font-weight:700;background:rgba(255,255,255,.02)}
+.timeline{display:grid;gap:14px}
+.timeline-item{border-radius:18px;padding:18px}
+.timeline-item h3{margin-bottom:4px}
+.timeline-item .meta{color:var(--muted);font-size:.92rem;margin-bottom:8px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{border-radius:20px;padding:20px}
+.contact-list{list-style:none;display:grid;gap:12px}
+.contact-list li{padding:12px 0;border-bottom:1px solid rgba(43,55,82,.8)}
+.contact-list li:last-child{border-bottom:none}
+.quick-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease, transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+footer{padding:28px 0 40px;color:var(--muted)}
+.top-btn{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--border);background:rgba(17,24,39,.95);color:var(--text);display:none;cursor:pointer}
+.top-btn.show{display:block}
+@media (max-width: 920px){
+  .hero-grid,.contact-grid,.projects-grid,.skills-grid,.stats-grid{grid-template-columns:1fr}
+}
+@media (max-width: 760px){
+  .menu-btn{display:block}
+  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#0f172a;border-bottom:1px solid var(--border);padding:14px 20px;flex-direction:column}
+  .nav-links.open{display:flex}
+  .section-head{flex-direction:column;align-items:start}
+}
 </style>
 </head>
 <body>
-
-<nav>
-  <a href="#hero">Start</a>
-  <a href="#about">Ueber mich</a>
-  <a href="#skills">Faehigkeiten</a>
-  <a href="#projects">Projekte</a>
-  <a href="#contact">Kontakt</a>
-</nav>
-
-<section id="hero" class="hero">
-  <h1>Hallo, ich bin <span>Ramazan Isik</span></h1>
-  <p>IT-Systemadministrator &amp; Azure Cloud Enthusiast | Angehender Fachinformatiker</p>
-  <a class="btn" href="#projects">Meine Projekte ansehen</a>
-</section>
-
-<section id="about">
-  <h2>Ueber mich</h2>
-  <p style="color:var(--muted)">
-  Ich verfuege ueber mehr als 8 Jahre Erfahrung im IT-Support und in der Systemadministration.
-  Derzeit bereite ich mich in Augsburg auf die Fachinformatiker-Zertifizierung vor und arbeite
-  parallel praktisch in meinem eigenen Homelab mit Windows Server, Active Directory, Linux und
-  Azure-Technologien. Mein Ziel ist es, theoretisches Wissen in reale Infrastrukturprojekte
-  umzusetzen und meine Karriere im Bereich IT-Betrieb und Cloud voranzutreiben.
-  </p>
-</section>
-
-<section id="skills">
-  <h2>Faehigkeiten</h2>
-  <div class="skills">
-    <div class="skill-chip">Windows Server / AD DS</div>
-    <div class="skill-chip">Azure (AZ-104)</div>
-    <div class="skill-chip">Linux (Ubuntu Server)</div>
-    <div class="skill-chip">PowerShell Scripting</div>
-    <div class="skill-chip">DNS / DHCP</div>
-    <div class="skill-chip">Proxmox / Virtualisierung</div>
-    <div class="skill-chip">Docker</div>
-    <div class="skill-chip">Netzwerkverwaltung</div>
-    <div class="skill-chip">IT Support / Ticketing</div>
+<header>
+  <div class="container navbar">
+    <a class="brand" href="#start">Ramazan<span>.Lab</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menü öffnen">Menü</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#start" class="nav-link active">Start</a></li>
+      <li><a href="#ueber" class="nav-link">Über mich</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projekte" class="nav-link">Projekte</a></li>
+      <li><a href="#roadmap" class="nav-link">Roadmap</a></li>
+      <li><a href="#kontakt" class="nav-link">Kontakt</a></li>
+    </ul>
   </div>
-</section>
+</header>
 
-<section id="projects">
-  <h2>Homelab-Projekte</h2>
-  <div class="projects">
-    <div class="project-card">
-      <h3>Active Directory</h3>
-      <p>Windows Server basierter Domain Controller mit DNS-Integration, Benutzer-/Gruppenstruktur und Group Policy.</p>
-      <span class="tag">Windows Server</span><span class="tag">AD DS</span><span class="tag">DNS</span>
-    </div>
-    <div class="project-card">
-      <h3>Dateiserver &amp; NTFS-Rechte</h3>
-      <p>Freigegebener Dateiserver mit NTFS-Berechtigungen, der ein abteilungsbasiertes Zugriffsszenario simuliert.</p>
-      <span class="tag">File Server</span><span class="tag">NTFS</span>
-    </div>
-    <div class="project-card">
-      <h3>PowerShell-Automatisierung</h3>
-      <p>Skript zur Massenerstellung von AD-Benutzern aus einer CSV-Datei.</p>
-      <span class="tag">PowerShell</span><span class="tag">Automation</span>
-    </div>
-    <div class="project-card">
-      <h3>Ubuntu Server &amp; Docker</h3>
-      <p>Containerverwaltung und Servicebereitstellung auf einem virtualisierten Ubuntu Server.</p>
-      <span class="tag">Linux</span><span class="tag">Docker</span>
-    </div>
-    <div class="project-card">
-      <h3>Monitoring &amp; Uptime Kuma</h3>
-      <p>Monitoring-Dashboard mit Benachrichtigungsintegration fuer Homelab-Dienste.</p>
-      <span class="tag">Monitoring</span><span class="tag">Uptime Kuma</span>
-    </div>
-    <div class="project-card">
-      <h3>Diese Website</h3>
-      <p>Kostenlos auf GitHub Pages gehostete, selbst programmierte statische Portfolio-Website.</p>
-      <span class="tag">HTML/CSS</span><span class="tag">GitHub Pages</span>
-    </div>
-  </div>
-</section>
+<main>
+  <section class="hero" id="start">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker">Sysadmin Portfolio • Homelab • Azure Lernpfad</div>
+        <h1>Ich baue meine <span>eigene IT-Umgebung</span> als sichtbares Portfolio auf.</h1>
+        <p>
+          Diese Seite zeigt meine praktischen Arbeiten in den Bereichen Windows Server, Active Directory,
+          Linux, Docker, Virtualisierung und Infrastruktur-Dokumentation. Ziel ist eine starke technische
+          Präsenz für Bewerbungen im Bereich Systemadministration, IT-Support und Cloud.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projekte">Projekte ansehen</a>
+          <a class="btn btn-secondary" href="#roadmap">Roadmap ansehen</a>
+        </div>
+      </div>
 
-<section id="contact">
-  <h2>Kontakt</h2>
-  <p style="color:var(--muted)">Augsburg, Bayern, Deutschland</p>
-  <p style="margin-top:1rem;">
-    <a class="btn" href="mailto:ornek@eposta.com">E-Mail senden</a>
-  </p>
-</section>
+      <aside class="hero-card reveal">
+        <div class="profile-mini">
+          <div class="avatar">RI</div>
+          <div>
+            <strong>Ramazan Isik</strong>
+            <div class="muted">Augsburg, Bayern</div>
+          </div>
+        </div>
+        <ul class="info-list">
+          <li><span>Schwerpunkt</span><strong>Windows / Linux / Azure</strong></li>
+          <li><span>Praxisfeld</span><strong>Homelab & Virtualisierung</strong></li>
+          <li><span>Aktuell</span><strong>Fachinformatiker + AZ-104</strong></li>
+          <li><span>Ziel</span><strong>Sysadmin / Cloud Operations</strong></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card reveal"><div class="stat-value" data-count="8">0</div><div class="stat-label">Jahre IT-Erfahrung</div></div>
+        <div class="stat-card reveal"><div class="stat-value" data-count="6">0</div><div class="stat-label">Portfolio-Bausteine</div></div>
+        <div class="stat-card reveal"><div class="stat-value" data-count="4">0</div><div class="stat-label">Server-Rollen im Aufbau</div></div>
+        <div class="stat-card reveal"><div class="stat-value" data-count="2026">0</div><div class="stat-label">Aktiver Homelab-Ausbau</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ueber">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Über mich</h2>
+        </div>
+        <p>
+          Ich verbinde praktische IT-Erfahrung mit einem klaren Lernpfad: lokale Infrastruktur,
+          Dokumentation, Automatisierung und Cloud-Verständnis sollen in einem nachvollziehbaren Portfolio sichtbar werden.
+        </p>
+      </div>
+      <div class="panel reveal">
+        <p>
+          Mein Fokus liegt darauf, nicht nur Zertifikate zu sammeln, sondern reale, vorzeigbare Systeme aufzubauen.
+          Dazu gehören eine eigene Windows-Server-Umgebung, Active Directory, virtuelle Linux-Systeme, Docker-Services,
+          Monitoring und eine saubere technische Dokumentation. Diese Website dient als zentrales Schaufenster für diesen Weg.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Skills & Technologien</h2>
+        <p>Die Inhalte werden Schritt für Schritt mit echten Projekten, Screenshots und Dokumentation verknüpft.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-chip reveal"><strong>Windows Server & AD DS</strong><span class="muted">Domain Controller, DNS, Benutzer, Gruppen, GPO-Grundlagen</span></div>
+        <div class="skill-chip reveal"><strong>Linux & Ubuntu Server</strong><span class="muted">CLI, Dienste, Paketverwaltung, Serverbetrieb</span></div>
+        <div class="skill-chip reveal"><strong>Azure Lernpfad</strong><span class="muted">AZ-104 Vorbereitung, Cloud-Grundlagen, Identität, Compute</span></div>
+        <div class="skill-chip reveal"><strong>PowerShell</strong><span class="muted">Automatisierung, Benutzerverwaltung, Skriptlogik</span></div>
+        <div class="skill-chip reveal"><strong>Docker & Services</strong><span class="muted">Container, Self-Hosting, kleine Plattformdienste</span></div>
+        <div class="skill-chip reveal"><strong>Virtualisierung</strong><span class="muted">Proxmox, VM-Struktur, Testumgebungen</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projekte">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Projektbereich</h2>
+        <p>Die Karten können per JavaScript gefiltert werden. So wird die Website interaktiver und später leichter erweiterbar.</p>
+      </div>
+
+      <div class="projects-toolbar reveal">
+        <button class="filter-btn active" data-filter="all">Alle</button>
+        <button class="filter-btn" data-filter="windows">Windows</button>
+        <button class="filter-btn" data-filter="linux">Linux</button>
+        <button class="filter-btn" data-filter="automation">Automation</button>
+        <button class="filter-btn" data-filter="portfolio">Portfolio</button>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal" data-category="windows">
+          <h3>Active Directory Umgebung</h3>
+          <p>Aufbau eines Domain Controllers mit DNS, Benutzer- und Gruppenstruktur sowie späteren GPO-Tests.</p>
+          <div class="tags"><span class="tag">Windows Server</span><span class="tag">AD DS</span><span class="tag">DNS</span></div>
+          <div class="project-actions"><a class="small-btn" href="#">Details folgen</a></div>
+        </article>
+
+        <article class="project-card reveal" data-category="windows">
+          <h3>Dateiserver & Berechtigungen</h3>
+          <p>Praxisnahe Freigaben mit NTFS-Rechten zur Simulation von Abteilungszugriffen und sauberer Rollenverteilung.</p>
+          <div class="tags"><span class="tag">File Server</span><span class="tag">NTFS</span></div>
+          <div class="project-actions"><a class="small-btn" href="#">Details folgen</a></div>
+        </article>
+
+        <article class="project-card reveal" data-category="automation">
+          <h3>PowerShell Benutzerimport</h3>
+          <p>Automatisierte Erstellung von Active-Directory-Benutzern per CSV-Datei als praktischer Admin-Workflow.</p>
+          <div class="tags"><span class="tag">PowerShell</span><span class="tag">CSV</span><span class="tag">Automation</span></div>
+          <div class="project-actions"><a class="small-btn" href="#">Details folgen</a></div>
+        </article>
+
+        <article class="project-card reveal" data-category="linux">
+          <h3>Ubuntu Server & Docker</h3>
+          <p>Virtuelle Linux-Umgebung für Dienste, Container und spätere Web- oder Monitoring-Komponenten.</p>
+          <div class="tags"><span class="tag">Ubuntu</span><span class="tag">Docker</span><span class="tag">Self-Hosting</span></div>
+          <div class="project-actions"><a class="small-btn" href="#">Details folgen</a></div>
+        </article>
+
+        <article class="project-card reveal" data-category="linux">
+          <h3>Monitoring mit Uptime Kuma</h3>
+          <p>Überwachung wichtiger Dienste, um Verfügbarkeit und Betriebsstatus sichtbar zu machen.</p>
+          <div class="tags"><span class="tag">Monitoring</span><span class="tag">Uptime Kuma</span></div>
+          <div class="project-actions"><a class="small-btn" href="#">Details folgen</a></div>
+        </article>
+
+        <article class="project-card reveal" data-category="portfolio">
+          <h3>Diese Portfolio-Website</h3>
+          <p>Eigene GitHub-Pages-Seite als berufliches Schaufenster für Projekte, Lernfortschritt und technische Dokumentation.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <div class="project-actions"><a class="small-btn" href="#kontakt">Kontakt</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Roadmap</h2>
+        <p>Diese Reihenfolge ist auf Bewerbungstauglichkeit und sichtbaren Mehrwert für Recruiter ausgerichtet.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <h3>1. GitHub Pages & Portfolio-Struktur</h3>
+          <div class="meta">Aktueller Stand</div>
+          <p>Aufbau der persönlichen Projektseite als öffentlich sichtbare technische Visitenkarte.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <h3>2. Active Directory + Domain-Join Tests</h3>
+          <div class="meta">Nächster Schwerpunkt</div>
+          <p>Windows Server, Benutzer, Gruppen, OU-Struktur und erste Richtlinien für ein realistisches Demo-Szenario.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <h3>3. Dateiserver + Berechtigungsmodell</h3>
+          <div class="meta">Praxisbezug</div>
+          <p>Abteilungsfreigaben, NTFS-Rechte und Zugriffslogik als klassischer Sysadmin-Nachweis.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <h3>4. PowerShell Automatisierung</h3>
+          <div class="meta">Admin-Effizienz</div>
+          <p>Skripte für Benutzerverwaltung, Reports und wiederholbare Aufgaben.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Kontakt & Profil</h2>
+        <p>Hier kannst du später echte Links, E-Mail, GitHub und LinkedIn direkt eintragen.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="panel reveal">
+          <ul class="contact-list">
+            <li><strong>Standort:</strong> Augsburg, Bayern</li>
+            <li><strong>E-Mail:</strong> deine-adresse@example.com</li>
+            <li><strong>GitHub:</strong> github.com/deinprofil</li>
+            <li><strong>LinkedIn:</strong> linkedin.com/in/deinprofil</li>
+          </ul>
+          <div class="quick-actions">
+            <a class="btn btn-primary" href="mailto:deine-adresse@example.com">E-Mail senden</a>
+            <a class="btn btn-secondary" href="#start">Nach oben</a>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <h3 style="margin-bottom:10px">Warum diese Seite?</h3>
+          <p class="muted">
+            Diese Website soll nicht nur schön aussehen, sondern deine Entwicklung als IT-Fachkraft sichtbar machen.
+            Recruiter und Fachabteilungen sehen hier reale Themen: Infrastruktur, Lernen, Umsetzung und Dokumentation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <p>&copy; 2026 Ramazan Isik</p>
-  <p><a href="#">GitHub</a> | <a href="#">LinkedIn</a></p>
+  <div class="container">
+    <p>&copy; 2026 Ramazan Isik • Homelab Portfolio • GitHub Pages</p>
+  </div>
 </footer>
 
+<button class="top-btn" id="topBtn" aria-label="Nach oben">↑</button>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+const navAnchors = document.querySelectorAll('.nav-link');
+const topBtn = document.getElementById('topBtn');
+
+menuBtn.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+
+navAnchors.forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+const sections = document.querySelectorAll('main section[id]');
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY + 140;
+  sections.forEach(section => {
+    if (scrollY >= section.offsetTop && scrollY < section.offsetTop + section.offsetHeight) {
+      navAnchors.forEach(a => a.classList.remove('active'));
+      const active = document.querySelector('.nav-link[href="#' + section.id + '"]');
+      if (active) active.classList.add('active');
+    }
+  });
+  if (window.scrollY > 500) topBtn.classList.add('show');
+  else topBtn.classList.remove('show');
+});
+
+topBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const filterButtons = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+
+filterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    filterButtons.forEach(b => b.classList.remove('active'));
+    button.classList.add('active');
+    const filter = button.dataset.filter;
+
+    projectCards.forEach(card => {
+      const match = filter === 'all' || card.dataset.category === filter;
+      card.style.display = match ? 'block' : 'none';
+    });
+  });
+});
+
+const counters = document.querySelectorAll('[data-count]');
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = +el.dataset.count;
+    let current = 0;
+    const increment = Math.max(1, Math.ceil(target / 50));
+    const update = () => {
+      current += increment;
+      if (current >= target) {
+        el.textContent = target;
+      } else {
+        el.textContent = current;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
+    countObserver.unobserve(el);
+  });
+}, { threshold: 0.4 });
+
+counters.forEach(counter => countObserver.observe(counter));
+</script>
 </body>
 </html>
